@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Stained glass studio</title>
+<meta name="description" content="Draw a stained glass pattern, choose the glass, and watch sunlight shine through it into a stone room.">
+<meta property="og:title" content="Stained glass studio">
+<meta property="og:description" content="Draw a stained glass pattern, choose the glass, and watch sunlight shine through it into a stone room.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2b292e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="app" data-view="window" data-tool="paint">
+<header>
+<h1>Stained glass studio</h1>
+<button class="ic" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button>
+<button class="ic" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 6 5 5-5 5M20 11H10a5 5 0 0 0 0 10h3"/></svg></button>
+<div class="seg" id="views" role="group" aria-label="View"><button data-v="bench">Bench</button><button data-v="window">Window</button></div>
+</header>
+<div id="stage"><canvas id="gl" role="img" aria-label="Your stained glass window"></canvas><canvas id="over" aria-hidden="true"></canvas><p id="hint" role="status"></p></div>
+<div id="dock">
+<section><div id="tools" role="group" aria-label="Tools"></div></section>
+<section class="bench draw"><h2>Symmetry</h2><div class="seg" id="syms" role="group" aria-label="Symmetry"></div></section>
+<section class="bench draw"><h2>Lead width</h2><div class="seg" id="leads" role="group" aria-label="Lead width"></div></section>
+<section class="paint"><h2>Glass <output id="gname"></output></h2><div id="glass" role="group" aria-label="Glass colour"></div></section>
+<section class="paint"><h2>Texture</h2><div class="seg" id="texs" role="group" aria-label="Glass texture"></div></section>
+<section class="light"><h2><label for="time">Time of day</label><output id="clock"></output></h2><input type="range" id="time" min="0" max="1000" step="1">
+<div class="row"><div class="seg" id="skies" role="group" aria-label="Sky" style="flex:3 1 200px"></div><button id="play">Play the day</button></div></section>
+<section class="light"><h2><label for="haze">Haze in the air</label></h2><input type="range" id="haze" min="0" max="100"></section>
+<section><h2>Start from</h2><div id="starts"></div></section>
+<section class="bench"><h2>Window shape</h2><div class="seg" id="shapes" role="group" aria-label="Window shape"></div></section>
+<div class="row"><button id="shuffle">Shuffle colours</button><button id="clear">Clear lines</button><button id="save">Save picture</button></div>
+</div></div>
+<script src="js/pattern.js"></script>
+<script src="js/starters.js"></script>
+<script src="js/light.js"></script>
+<script src="js/studio.js"></script>
+</body></html>
