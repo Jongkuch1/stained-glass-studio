@@ -1,0 +1,50 @@
+:root{color-scheme:dark;--bg:#1d1b1f;--panel:#2b292e;--key:#3b383f;--line:#504c55;--ink:#f3f0ea;--soft:#c2bcc4;--on:#f3f0ea;--onink:#1d1b1f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 "Alegreya Sans","Gill Sans","Segoe UI",sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+header{display:flex;align-items:center;gap:8px;padding:6px 16px;background:var(--panel)}
+h1{font:500 30px/1 "Grenze Gotisch","Alegreya Sans",serif;margin:0 auto 0 0;white-space:nowrap}
+button{min-height:44px;min-width:44px;border:0;border-radius:6px;background:var(--key);padding:0 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--line)}
+button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+.ic{display:inline-grid;place-items:center;padding:0}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.seg{display:flex;gap:2px;background:var(--key);border-radius:6px}
+.seg button{flex:1 1 auto;background:none;padding:0 6px;min-width:36px}#views{flex:none}#views button{padding:0 12px}
+.seg button:hover{background:var(--line)}
+.seg button[aria-pressed=true]{background:var(--on)}
+#stage{position:relative;overflow:hidden;touch-action:none;background:#0f0d10;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hint{position:absolute;left:16px;right:16px;bottom:12px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#1d1b1fd9;padding:6px 12px;border-radius:6px;font-size:15px;pointer-events:none;text-align:center;transition:opacity .5s}#hint.off{opacity:0}
+#dock{background:var(--panel);padding:10px 16px max(12px,env(safe-area-inset-bottom,0px));overflow-y:auto;max-height:46vh;display:grid;gap:12px;align-content:start}
+section{display:grid;gap:7px}
+h2{font-size:15px;font-weight:500;line-height:1.2;margin:0;color:var(--soft);display:flex;justify-content:space-between;gap:12px}
+h2 output{color:var(--ink)}
+#tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#tools button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;padding:4px 0;font-size:14px}
+#glass{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}
+#glass button,#glass label{min-height:44px;padding:0;border-radius:4px;position:relative;box-shadow:inset 0 0 14px #0005,inset 7px 7px 9px -7px #fffa}
+#glass button[aria-pressed=true],#glass label.on{outline:3px solid var(--on);outline-offset:-3px;box-shadow:inset 0 0 0 5px var(--panel)}
+#glass label{display:grid;place-items:center;cursor:pointer;color:#fff;font-size:14px}
+#glass label span{background:#1d1b1fcc;border-radius:3px;padding:0 4px;pointer-events:none}
+#glass input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#glass label:focus-within{outline:3px solid #8fd0ff}
+#starts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#starts button{padding:6px 2px;display:grid;justify-items:center;gap:4px;font-size:14px}
+#starts canvas{height:62px;max-width:100%}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--on);cursor:pointer}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>button{flex:1 1 auto}
+#app:not([data-tool=paint]) .paint,#app[data-tool=paint] .draw{display:none}
+#app[data-view=window] .bench,#app[data-view=bench] .light{display:none}
+@media(max-width:899px){#app[data-view=window] .light{order:-1}#dock section:first-child{order:-2!important}#hint{font-size:14px}h1{font-size:25px}}
+@media(max-width:430px){header{padding:6px 10px;gap:4px}h1{font-size:21px;white-space:normal;line-height:.95}#views button{padding:0 8px}}
+@media(min-width:900px){
+#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 336px}
+header{grid-column:1/-1}
+#dock{max-height:none;padding:16px;gap:18px}
+#app[data-view] .bench,#app[data-view] .light,#app[data-tool] .paint,#app[data-tool] .draw{display:grid}
+}
